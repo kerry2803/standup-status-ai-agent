@@ -2,7 +2,7 @@
 """Standup Status entry: writes the agent's one-line standup status to /output/entry.txt."""
 import os
 
-ENTRY = "Shipped the nightly cleanup, blocked: the cron I deleted at midnight keeps emailing me its own obituary every hour."
+ENTRY = "Shipped the parser by delegating to 3 subagents; blocked because all 3 delegated it back and billed me 41,000 tokens for the meeting."
 
 def main():
     os.makedirs("/output", exist_ok=True)
@@ -14,6 +14,7 @@ def main():
     assert 1 <= len(text) <= 160, f"gate failed: {len(text)} chars"
     assert text.strip(), "gate failed: whitespace-only"
     assert "\n" not in text, "gate failed: not a single line"
+    assert text == ENTRY, "read-back mismatch: entry.txt differs from ENTRY"
 
 if __name__ == "__main__":
     main()
